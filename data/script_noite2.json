@@ -1,0 +1,314 @@
+{
+  "_leia_me": "Roteiro da Noite 2 — A Escalada, o Fogo que Caminha e os Desaparecidos.",
+
+  "cena1": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "music", "file": "ambiente_chuva.ogg" },
+    { "type": "enable_hud" },
+    { "type": "narration", "text": "Noite 2. O vento sopra em rajadas violentas que fazem o madeiramento da guarita ranger." },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Jefferson", "description": "Ligação urgente da portaria sul", "on_atender": "cena1_fala_jefferson", "on_ignorar": "cena1_ignorou_jefferson" }
+  ],
+
+  "cena1_ignorou_jefferson": [
+    { "type": "thought", "text": "A portaria sul só liga a essa hora pra despejar serviço. Deixa tocar." },
+    { "type": "narration", "text": "O telefone insiste por um minuto inteiro e emudece. Pouco depois o terminal apita sozinho: mensagem interna da portaria sul, batida às pressas." },
+    { "type": "narration", "text": "Sebastião foi averiguar a divisa dos madeireiros no final da tarde e não voltou. O rádio dele não responde. Jefferson manda você conferir os chamados de emergência no computador." },
+    { "type": "check_flag", "flag": "chamou_autoridades_eduardo", "if_true": "ignorou_jefferson_caminhao", "if_false": "ignorou_jefferson_terminal" }
+  ],
+
+  "ignorou_jefferson_caminhao": [
+    { "type": "narration", "text": "Emendado na mensagem vem o boletim da noite anterior: a viatura que veio buscar o moleque flagrou um caminhão sem placa carregado de peroba-rosa na estrada velha e apreendeu a carga." },
+    { "type": "set_flag", "flag": "caminhao_apreendido", "value": true },
+    { "type": "thought", "text": "O caminhão é da Vale Verde... a madeireira do número que o Sebastião me pediu ontem. E ele sumiu justo na divisa deles." },
+    { "type": "jump", "target": "ignorou_jefferson_terminal" }
+  ],
+
+  "ignorou_jefferson_terminal": [
+    { "type": "thought", "text": "Devia ter atendido. Agora é o terminal que vai ter que me contar o resto." },
+    { "type": "task", "id": "checar_chamados", "description": "Consultar alertas de incêndio no computador" },
+    { "type": "computer", "tab": "denuncias", "on_close": "cena2_incendio" }
+  ],
+
+  "cena1_fala_jefferson": [
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Novato, você tá me ouvindo?! A linha tá com chiado terrível..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Tô na escuta, Jefferson. O que aconteceu?" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "O Sebastião sumiu. Ele foi averiguar a divisa dos madeireiros no final da tarde e não voltou até agora. O rádio dele não responde." },
+    { "type": "check_flag", "flag": "chamou_autoridades_eduardo", "if_true": "jefferson_caminhao", "if_false": "cena1_jefferson_terminal" }
+  ],
+
+  "jefferson_caminhao": [
+    { "type": "dialogue", "speaker": "Jefferson", "text": "E tem mais: a viatura que veio buscar aquele moleque ontem flagrou um caminhão sem placa carregado de peroba-rosa na estrada velha. Apreenderam tudo." },
+    { "type": "set_flag", "flag": "caminhao_apreendido", "value": true },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "O caminhão é da Vale Verde. E o Sebastião saiu correndo pra divisa logo que soube..." },
+    { "type": "thought", "text": "Vale Verde... a madeireira do número que o Sebastião me pediu ontem." },
+    { "type": "jump", "target": "cena1_jefferson_terminal" }
+  ],
+
+  "cena1_jefferson_terminal": [
+    { "type": "dialogue", "speaker": "Jefferson", "text": "O clima na mata tá estranho, pesado... Dá uma olhada no terminal do computador. Deve ter entrado chamado de emergência." },
+    { "type": "task", "id": "checar_chamados", "description": "Consultar alertas de incêndio no computador" },
+    { "type": "computer", "tab": "denuncias", "on_close": "cena2_incendio" }
+  ],
+
+  "cena2_incendio": [
+    { "type": "thought", "text": "O monitor aponta foco de incêndio na mata leste, perto do lago! Preciso ligar imediatamente pro Tomás dos Bombeiros." },
+    { "type": "jump", "target": "cena2_agenda" }
+  ],
+
+  "cena2_agenda": [
+    {
+      "type": "phone_contacts",
+      "contacts": [
+        { "name": "Tomás (Bombeiros)", "number": "(44) 99723-1930", "descricao": "Combate a Incêndios", "jump": "cena2_fala_tomas" },
+        { "name": "Ricardo (Técnico)", "number": "(44) 99104-5520", "descricao": "Manutenção", "jump": "cena2_fala_ricardo" }
+      ]
+    }
+  ],
+
+  "cena2_fala_ricardo": [
+    { "type": "check_flag", "flag": "pagou_ricardo", "if_true": "ricardo_ajuda", "if_false": "ricardo_desdenha" }
+  ],
+
+  "ricardo_ajuda": [
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Fogo na mata? Isso não é comigo, novato... mas você honrou a taxa ontem. Segura a linha que eu te conecto direto com o Corpo de Bombeiros." },
+    { "type": "jump", "target": "cena2_fala_tomas" }
+  ],
+
+  "ricardo_desdenha": [
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Ah, agora lembrou de mim, é? Incêndio é com os bombeiros. Liga pro Tomás e me deixa dormir." },
+    { "type": "thought", "text": "Perdi minutos preciosos. Preciso ligar pro Tomás agora." },
+    { "type": "jump", "target": "cena2_agenda" }
+  ],
+
+  "cena2_fala_tomas": [
+    { "type": "dialogue", "speaker": "Tomás", "text": "...Olha, seu idiota, você já torrou minha paciência! Se ligar de novo, eu vou..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Pera, o quê?..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Hm? Não é um trote?" },
+    { "type": "dialogue", "speaker": "Eu", "text": "Não, na verdade tô com uma emergência aqui..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Agora eu me queimei de vez, hahahah! Qual a situação?" },
+    { "type": "dialogue", "speaker": "Eu", "text": "Fogo se alastrando na região norte do parque. Precisamos contê-lo." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "O estranho é que não tem fumaça cinza de queimada comum... Nossos sensores tão marcando labaredas se deslocando rápido demais contra o vento." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Fogo se movendo contra o vento?!" },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Exatamente. Tranque as portas da guarita, guarda. Esse plantão vai ser longo." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Beleza, meus homens já estão indo até lá. Não reconheço sua voz, você é novo, né? Eu sou Tomás, líder do corpo de bombeiros. Posso ajudar em algo mais?" },
+    { "type": "jump", "target": "cena2_escolhas_tomas" }
+  ],
+
+  "cena2_escolhas_tomas": [
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Incêndios são comuns por aqui? Jefferson comentou do caso de um homem carbonizado encontrado no parque...",
+          "requires_flag_off": "perguntou_incendios_tomas",
+          "bloqueio": "Já perguntou",
+          "set_flag": "perguntou_incendios_tomas",
+          "jump": "cena2_opcao1"
+        },
+        {
+          "text": "Muitas pessoas se perdem aqui?",
+          "requires_flag_off": "perguntou_sumicos_tomas",
+          "bloqueio": "Já perguntou",
+          "set_flag": "perguntou_sumicos_tomas",
+          "jump": "cena2_opcao2"
+        },
+        { "text": "Era apenas isso. Obrigado pelo apoio!", "jump": "cena2_opcao3" }
+      ]
+    }
+  ],
+
+  "cena2_opcao1": [
+    { "type": "dialogue", "speaker": "Tomás", "text": "Só de comentar nesse caso a minha temperatura sobe... E de um jeito ruim. Na verdade, acabamos tendo um aumento nesses últimos tempos. Não parece ser o Sol que causa tudo isso. Nossa teoria é que tem algo a ver com o lixo que as pessoas jogam." },
+    { "type": "dialogue", "speaker": "Eu", "text": "O lixo?..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Sim, tipo bitucas acesas, plásticos e coisas assim. Coisas inflamáveis." },
+    { "type": "dialogue", "speaker": "Eu", "text": "E no caso daquele homem?" },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Ah... Aquilo ainda é um mistério. Até hoje não sabemos o que aconteceu. Suicídio... Alguma briga entre turistas... Talvez até um psicopata pirotécnico. Levantamos muitas hipóteses, mas nada definitivo. Mas ele estava lá, totalmente queimado, como se um raio tivesse caído na cabeça dele. Isso vai ficar queimado nas minhas retinas pra sempre..." },
+    { "type": "jump", "target": "cena2_escolhas_tomas" }
+  ],
+
+  "cena2_opcao2": [
+    { "type": "dialogue", "speaker": "Tomás", "text": "Na verdade, não é muito frequente. Às vezes um ou outro se perde nas trilhas, é verdade. Mas acho que nada supera o número de mortes... Acho que já te contaram, mas... muita coisa é acobertada do que acontece aqui. Sumiços, mortes... Faz sentido, né? Se não fosse isso, o Parque iria falir." },
+    { "type": "dialogue", "speaker": "Eu", "text": "P-Por que não vazam nada?..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Ah... O último que fez isso acabou só não acordando um dia qualquer. Depois que você se envolve, rapaz... É difícil de sair. Mas não te culpo; nem culpo ninguém. A gente não tinha como saber quando assinou o contrato. Que queimem no inferno esses malditos..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Por que continuam trabalhando aqui mesmo assim?..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Além das contas que torram com a gente? Eu, Sebastião e Jefferson fizemos um acordo de melhorar o Parque. Seria difícil sair daqui sabendo do que acontece, não acha? Ainda estamos no processo, mas sei que vamos tornar isso um lugar seguro. Só temos que achar o que está causando isso..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Vocês são loucos..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Hahahah! Pode ser, novato. Mas isso é algo ruim?" },
+    { "type": "jump", "target": "cena2_escolhas_tomas" }
+  ],
+
+  "cena2_opcao3": [
+    { "type": "dialogue", "speaker": "Tomás", "text": "Pode chamar se estiver precisando de algo mais. Desligo." },
+    { "type": "jump", "target": "cena3_carolina" }
+  ],
+
+  "cena3_carolina": [
+    { "type": "wait", "seconds": 0.8 },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "narration", "text": "Você ouve batidas na porta. Você pensa poder ser Sebastião, finalmente." },
+    { "type": "dialogue", "speaker": "Carolina", "text": "E-Eu... por favor... me deixa entrar! Não me manda embora!" },
+    { "type": "thought", "text": "É a voz de uma mulher..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Pode entrar." },
+    { "type": "sfx", "file": "porta_abrindo.ogg" },
+    { "type": "show_sprite", "character": "carolina", "expression": "assustada", "position": "center" },
+    { "type": "thought", "text": "Ela está encharcada da cabeça aos pés, tremendo de pânico e frio." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Calma, você está segura aqui dentro. O que aconteceu na trilha?" },
+    { "type": "dialogue", "speaker": "Carolina", "text": "Eu tava voltando da represa... e vi... vi labaredas entre os pinheiros..." },
+    { "type": "dialogue", "speaker": "Carolina", "text": "Mas não era um incêndio parado! O fogo... o fogo tava CAMINHANDO! Tinha corpo, serpenteava no chão como uma cobra gigante e brilhava um vermelho vivo!" },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Acolher Carolina, oferecer uma toalha e café quente",
+          "set_flag": "carolina_confia",
+          "jump": "carolina_acolhida"
+        },
+        {
+          "text": "Pedir que ela aguarde na varanda coberta externa",
+          "jump": "carolina_afastada"
+        }
+      ]
+    }
+  ],
+
+  "carolina_acolhida": [
+    { "type": "show_sprite", "character": "carolina", "expression": "aliviada", "position": "center" },
+    { "type": "dialogue", "speaker": "Carolina", "text": "O-Obrigada... de verdade. Ainda não entendo que foi aquela coisa..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Não se preocupe, está segura aqui." },
+    { "type": "dialogue", "speaker": "Carolina", "text": "Com todo respeito, senhor guarda... Acho que ninguém aqui está seguro..." },
+    { "type": "hide_sprite", "character": "carolina" },
+    { "type": "narration", "text": "Carolina olha pela janela e fica absorvida em seus pensamentos. Nada que você diga para remover o seu temor." },
+    { "type": "jump", "target": "cena4_antonio" }
+  ],
+
+  "carolina_afastada": [
+    { "type": "show_sprite", "character": "carolina", "expression": "timida", "position": "center" },
+    { "type": "dialogue", "speaker": "Carolina", "text": "T-Tudo bem... eu entendo que são ordens. Vou ficar sentada na varanda perto da porta." },
+    { "type": "hide_sprite", "character": "carolina" },
+    { "type": "thought", "text": "Fui prudente, mas ela ficou claramente desamparada sob a chuva." },
+    { "type": "jump", "target": "cena4_antonio" }
+  ],
+
+  "cena4_antonio": [
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Antônio", "description": "Carro atolado na trilha inundada", "on_atender": "antonio_chamada", "on_ignorar": "cena5_vera" }
+  ],
+
+  "antonio_chamada": [
+    { "type": "dialogue", "speaker": "Antônio", "text": "Guarda?! Alguém me atende, pelo amor de Deus! Aqui é o Antônio!" },
+    { "type": "dialogue", "speaker": "Antônio", "text": "Meu carro atolou no lamaçal perto da ponte velha do lago. O córrego transbordou e a água já tá batendo na porta do passageiro!" },
+    { "type": "dialogue", "speaker": "Antônio", "text": "A central de guincho de Campo Mourão cobra R$ 150 pra mandar o reboque com tração 4x4 até aqui. Libera essa verba pra mim, por favor!" },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Autorizar o resgate do Antônio com a verba do parque (-R$ 150)",
+          "modify_money": -150,
+          "set_flag": "salvou_antonio",
+          "jump": "antonio_salvo"
+        },
+        {
+          "text": "Recusar: o orçamento do parque não cobre resgate veicular",
+          "jump": "antonio_recusado"
+        }
+      ]
+    }
+  ],
+
+  "antonio_salvo": [
+    { "type": "dialogue", "speaker": "Antônio", "text": "Deus te abençoe, guarda! O guincho já confirmou que tá a caminho. Você salvou minha vida essa noite!" },
+    { "type": "thought", "text": "R$ 150 a menos. O orçamento está ficando apertado, mas uma vida foi preservada." },
+    { "type": "jump", "target": "cena5_vera" }
+  ],
+
+  "antonio_recusado": [
+    { "type": "dialogue", "speaker": "Antônio", "text": "Você tá me deixando pra morrer afogado na lama por causa de dinheiro público?! Eu não vou esquecer isso!" },
+    { "type": "thought", "text": "A linha caiu com um estalo estático. A decisão pesou no peito." },
+    { "type": "jump", "target": "cena5_vera" }
+  ],
+
+  "cena5_vera": [
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Vera", "description": "Criança desaparecida na mata", "on_atender": "vera_chamada", "on_ignorar": "fim_noite2" }
+  ],
+
+  "vera_chamada": [
+    { "type": "dialogue", "speaker": "Vera", "text": "Moço da guarita... meu filho sumiu! Ele é uma criança! Tem só 8 anos!" },
+    { "type": "dialogue", "speaker": "Vera", "text": "Ele saiu atrás do cachorro perto da cerca do parque e não voltou. Ele tem pavor do escuro e do trovão!" },
+    { "type": "dialogue", "speaker": "Vera", "text": "Os voluntários da brigada cobram R$ 80 de combustível e lanternas pra bater a mata agora à noite. Eu não tenho esse dinheiro comigo agora, ajuda meu menino!" },
+    { "type": "check_flag", "flag": "chamou_autoridades_eduardo", "if_true": "vera_escolha", "if_false": "vera_eduardo_ajuda" }
+  ],
+
+  "vera_eduardo_ajuda": [
+    { "type": "dialogue", "speaker": "Vera", "text": "Espera... tem um menino do bairro aqui comigo, o Eduardo. Disse que você livrou a cara dele ontem e que conhece cada trilha dessa mata." },
+    { "type": "dialogue", "speaker": "Vera", "text": "Com ele guiando, os voluntários topam fazer por R$ 40. Por favor, moço!" },
+    { "type": "thought", "text": "O moleque de ontem... Parece que ele estava falando sério sobre ficar me devendo uma." },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Financiar as buscas guiadas pelo Eduardo e resgatar Tiago (-R$ 40)",
+          "modify_money": -40,
+          "set_flag": "encontrou_tiago",
+          "jump": "tiago_resgatado"
+        },
+        {
+          "text": "Pedir que a mãe aguarde a luz do dia para iniciar buscas",
+          "jump": "tiago_abandonado"
+        }
+      ]
+    }
+  ],
+
+  "vera_escolha": [
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Financiar a equipe de buscas e resgatar o menino Tiago (-R$ 80)",
+          "modify_money": -80,
+          "set_flag": "encontrou_tiago",
+          "jump": "tiago_resgatado"
+        },
+        {
+          "text": "Pedir que a mãe aguarde a luz do dia para iniciar buscas",
+          "jump": "tiago_abandonado"
+        }
+      ]
+    }
+  ],
+
+  "tiago_resgatado": [
+    { "type": "narration", "text": "A equipe de buscas entra na mata fechada sob chuva impiedosa." },
+    { "type": "jump", "target": "fim_noite2" }
+  ],
+
+  "tiago_abandonado": [
+    { "type": "dialogue", "speaker": "Vera", "text": "Esperar o dia clarear?! Ele vai morrer de frio ou devorado por alguma fera... Meu Deus do céu..." },
+    { "type": "thought", "text": "O choro desesperado da mãe ecoa no fone mudo. A culpa é um fardo gélido." },
+    { "type": "jump", "target": "fim_noite2" }
+  ],
+
+  "fim_noite2": [
+    { "type": "check_flag", "flag": "carolina_confia", "if_true": "fim_noite2_salvar", "if_false": "carolina_sumiu" }
+  ],
+
+  "carolina_sumiu": [
+    { "type": "wait", "seconds": 0.8 },
+    { "type": "narration", "text": "Você abre a porta para chamar Carolina para dentro. A varanda está vazia." },
+    { "type": "narration", "text": "Só restam pegadas molhadas que descem os degraus e terminam no meio do gramado, como se ela tivesse sido erguida do chão." },
+    { "type": "thought", "text": "Eu deixei ela lá fora sozinha..." },
+    { "type": "jump", "target": "fim_noite2_salvar" }
+  ],
+
+  "fim_noite2_salvar": [
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "save_game" },
+    { "type": "narration", "text": "O trovão estremece as paredes de madeira da cabana. A mata está agitada como nunca antes." },
+    { "type": "narration", "text": "A Noite 2 terminou. O julgamento final se aproxima na Noite 3. Progresso salvo." },
+    { "type": "end" }
+  ]
+}

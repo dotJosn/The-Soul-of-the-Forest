@@ -1,0 +1,47 @@
+{
+  "_leia_me": "Agenda telefônica do Parque Lago Azul — Campo Mourão (PR).",
+  "contatos": [
+    {
+      "id": "jefferson",
+      "name": "Jefferson",
+      "number": "(44) 99841-2033",
+      "descricao": "Guarda veterano (colega de turno)"
+    },
+    {
+      "id": "sebastiao",
+      "name": "Sebastião",
+      "number": "(44) 99120-7749",
+      "descricao": "Guarda veterano do setor norte"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás (Bombeiros)",
+      "number": "(44) 99723-1930",
+      "descricao": "Corpo de Bombeiros / Combate a Incêndios"
+    },
+    {
+      "id": "ricardo",
+      "name": "Ricardo",
+      "number": "(44) 99104-5520",
+      "descricao": "Técnico e cobrança de taxas de conservação"
+    },
+    {
+      "id": "antonio",
+      "name": "Antônio",
+      "number": "(44) 99933-8812",
+      "descricao": "Visitante frequente (trilha do lago)"
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "number": "(44) 99615-3044",
+      "descricao": "Moradora vizinha ao parque (Mãe do Tiago)"
+    },
+    {
+      "id": "madeireira",
+      "name": "Madeireira Vale Verde",
+      "number": "(44) 99812-4011",
+      "descricao": "Manejo e extração florestal autorizada"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "_leia_me": "Roteiro de DEMONSTRAÇÃO técnica. Contém as falas canônicas e exercita todos os tipos de nós.",
+
+  "cena1": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "music", "file": "ambiente_chuva.ogg" },
+    { "type": "narration", "text": "Uma chuva forte cai lá fora. A lamparina ilumina fracamente a pequena sala." },
+    { "type": "sfx", "file": "porta_abrindo.ogg" },
+    { "type": "show_sprite", "character": "jefferson", "expression": "sorrindo", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Tá um frio dos infernos lá fora, logo virão as tempestades, hahahah!" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Ah, você deve ser o cara novo, muito prazer. Meu nome é Jefferson, trabalho aqui já tem uns 3 anos." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Muito prazer, ainda não tinha conhecido meus novos colegas." },
+    { "type": "enable_hud" },
+    {
+      "type": "choice",
+      "options": [
+        { "text": "Costumam acontecer muitos incidentes no parque?", "jump": "cena1_opcao1" },
+        { "text": "Há algo mais com que eu deva me preocupar?", "jump": "cena1_opcao2" },
+        { "text": "Sem mais dúvidas. Pode deixar tudo comigo!", "jump": "cena1_opcao3" }
+      ]
+    }
+  ],
+
+  "cena1_opcao1": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "serio", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Hahah! Vou te contar uma coisa, mas fica só entre nós..." },
+    { "type": "thought", "text": "Se ele odeia tanto assim esse lugar e os seus donos, por que não vai embora?" },
+    { "type": "jump", "target": "cena2" }
+  ],
+
+  "cena1_opcao2": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "preocupado", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "O gerador falha de vez em quando. E se ouvir algo batendo na janela da mata... finja que não ouviu." },
+    { "type": "jump", "target": "cena2" }
+  ],
+
+  "cena1_opcao3": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "sorrindo", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Gostei da disposição, novato! Fique de olho no monitor e não deixe a luz apagar." },
+    { "type": "jump", "target": "cena2" }
+  ],
+
+  "cena2": [
+    { "type": "hide_sprite", "character": "jefferson" },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Sebastião", "description": "Guarda veterano do setor norte", "on_atender": "cena2_fala_sebastiao", "on_ignorar": "cena3_blackout" }
+  ],
+
+  "cena2_fala_sebastiao": [
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Oi, Clayton..." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Novato, preciso que você consulte a planilha no computador e me passe o número dos madeireiros." },
+    { "type": "computer", "tab": "planilha", "on_close": "cena2_pos_pc" }
+  ],
+
+  "cena2_pos_pc": [
+    { "type": "thought", "text": "Achei o número na planilha: Madeireira Vale Verde, (44) 99812-4011." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Sebastião, anote aí: (44) 99812-4011." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Certo. Fique esperto nessa guarita. Algo tá inquieto na mata hoje." },
+    { "type": "jump", "target": "cena3_blackout" }
+  ],
+
+  "cena3_blackout": [
+    { "type": "sfx", "file": "queda_energia.ogg" },
+    { "type": "screen_effect", "effect": "flash" },
+    { "type": "background", "image": "sala_centro_escura", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout" },
+    { "type": "dialogue", "speaker": "Eu", "text": "Ah, tava demorando... Vamos ver se eu consigo achar mais daquele combustível." },
+    {
+      "type": "navigation",
+      "options": [
+        { "label": "Ir para a direita (gerador)", "destination": "cena3_direita" },
+        { "label": "Ir para a esquerda (armário)", "destination": "cena3_esquerda" }
+      ]
+    }
+  ],
+
+  "cena3_direita": [
+    { "type": "background", "image": "sala_direita", "transition": "fade" },
+    { "type": "set_flag", "flag": "viu_silhueta_noite1", "value": true },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "screen_effect", "effect": "silhueta" },
+    { "type": "narration", "text": "Um relâmpago corta o breu. Na janela alta, uma silhueta escura e imóvel parece observar o interior da cabana." },
+    { "type": "thought", "text": "O que diabos foi aquilo na janela?!" },
+    { "type": "jump", "target": "fim_demo" }
+  ],
+
+  "cena3_esquerda": [
+    { "type": "background", "image": "sala_esquerda", "transition": "fade" },
+    { "type": "narration", "text": "A luz da lua entra pela janela baixa, desenhando um retângulo prateado sobre as caixas de ferramentas." },
+    { "type": "screen_effect", "effect": "boitata" },
+    { "type": "narration", "text": "Um feixe rubro e ondulante serpenteia brevemente pela copa das árvores." },
+    { "type": "jump", "target": "fim_demo" }
+  ],
+
+  "fim_demo": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout", "enabled": false },
+    { "type": "hide_all_sprites" },
+    { "type": "narration", "text": "A energia retorna com um estalo seco. Fim da demonstração técnica." },
+    { "type": "end" }
+  ]
+}

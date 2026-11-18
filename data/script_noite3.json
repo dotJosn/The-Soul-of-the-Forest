@@ -1,0 +1,242 @@
+{
+  "_leia_me": "Roteiro da Noite 3 — O Clímax, a Serpente de Fogo e o Julgamento do Curupira. Pontuação 'alma': Tiago +2, Antônio +2, Carolina +1, caminhão apreendido +1, número da madeireira -1. Final bom: Tiago salvo e alma >= 3. Final hostil: nem Tiago nem Antônio salvos. Resto: neutro.",
+
+  "cena1": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "music", "file": "ambiente_chuva.ogg" },
+    { "type": "enable_hud" },
+    { "type": "narration", "text": "Noite 3. A tempestade mais violenta do ano desaba sobre Campo Mourão. Relâmpagos rasgam o céu a cada poucos segundos." },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Tomás (Bombeiros)", "description": "Alerta crítico pelo rádio", "on_atender": "cena1_tomas", "on_ignorar": "cena1_ignorou_tomas" }
+  ],
+
+  "cena1_ignorou_tomas": [
+    { "type": "thought", "text": "Com essa tempestade, o rádio-telefone só traz má notícia. Hoje eu não atendo." },
+    { "type": "narration", "text": "O aparelho toca até a linha cair sozinha. Segundos depois o alto-falante chia e cospe a transmissão dos bombeiros em pedaços." },
+    { "type": "narration", "text": "...a equipe encontrou os pertences do Sebastião na trilha dos madeireiros... o carro intacto... a vegetação fechou por cima como se nunca tivesse existido picada ali..." },
+    { "type": "narration", "text": "...a água da chuva tá descendo quente da copa das árvores... tranque tudo... não saia da guarita..." },
+    { "type": "thought", "text": "Sumiu do mesmo jeito que o Jefferson contou. E o Tomás ainda ia me dizer alguma coisa sobre ele — alguma coisa que a chiadeira comeu." },
+    { "type": "check_flag", "flag": "pagou_ricardo", "if_true": "energia_aguenta", "if_false": "energia_cai" }
+  ],
+
+  "cena1_tomas": [
+    { "type": "dialogue", "speaker": "Tomás", "text": "Guarda! Não sei se o sinal do rádio vai aguentar..." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Nossa equipe encontrou os pertences do Sebastião na trilha dos madeireiros. O carro dele tava intacto, mas a vegetação fechou por cima como se nunca tivesse existido picada ali." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Tem uma coisa estranha no ar... a água da chuva tá descendo quente da copa das árvores. Tranque tudo e não saia da guarita!" },
+    { "type": "dialogue", "speaker": "Eu", "text": "Tomás, o que aconteceu com o Sebastião?!" },
+    { "type": "dialogue", "speaker": "Tomás", "text": "O Sebastião mexeu com quem não devia... ele facilitava corte ilegal de peroba-rosa. A floresta não perdoou." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Achei que vocês tivessem feito um juramento de acabar com isso." },
+    { "type": "dialogue", "speaker": "Tomás", "text": "Pois é, também achei, novato... Tenho que ir. Desligo." },
+    { "type": "check_flag", "flag": "pagou_ricardo", "if_true": "energia_aguenta", "if_false": "energia_cai" }
+  ],
+
+  "energia_aguenta": [
+    { "type": "thought", "text": "As luzes piscam a cada trovão, mas a rede aguenta firme. A equipe do Ricardo está segurando as pontas, como prometeu." },
+    { "type": "jump", "target": "cena2_boitata" }
+  ],
+
+  "energia_cai": [
+    { "type": "sfx", "file": "queda_energia.ogg" },
+    { "type": "screen_effect", "effect": "flash" },
+    { "type": "background", "image": "sala_centro_escura", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout" },
+    { "type": "narration", "text": "Um estalo seco no poste lá fora. O telefone emudece e a energia da guarita morre junto." },
+    { "type": "thought", "text": "O Ricardo avisou que a linha ia cair no pior momento do temporal..." },
+    { "type": "check_var", "var": "gerador_tanque", "min": 20, "if_true": "gerador_religa", "if_false": "checar_fusivel" }
+  ],
+
+  "gerador_religa": [
+    { "type": "narration", "text": "Você atravessa o corredor no escuro e puxa o cabo de arranque do gerador. O diesel que você despejou nele na primeira noite ainda está no tanque: o motor pega de primeira." },
+    { "type": "modify_var", "var": "gerador_tanque", "amount": -15 },
+    { "type": "set_flag", "flag": "gerador_ligado", "value": true },
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout", "enabled": false },
+    { "type": "thought", "text": "Luz é a única coisa que me separa do que está lá fora." },
+    { "type": "jump", "target": "cena2_boitata" }
+  ],
+
+  "checar_fusivel": [
+    { "type": "check_flag", "flag": "pegou_fusivel", "if_true": "fusivel_reserva", "if_false": "sem_fusivel" }
+  ],
+
+  "fusivel_reserva": [
+    { "type": "narration", "text": "Você lembra do fusível reserva que guardou na primeira noite. Troca no escuro, com as mãos tremendo... e a luz volta." },
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout", "enabled": false },
+    { "type": "jump", "target": "cena2_boitata" }
+  ],
+
+  "sem_fusivel": [
+    { "type": "thought", "text": "Sem fusível reserva. Só me resta a luz fraca da lamparina." },
+    { "type": "jump", "target": "cena2_boitata" }
+  ],
+
+  "cena2_boitata": [
+    { "type": "wait", "seconds": 0.8 },
+    { "type": "screen_effect", "effect": "flash" },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "narration", "text": "Um estrondo ensurdecedor faz o piso da guarita estremecer. Um brilho rubro alaranjado surge pela janela baixa da sala esquerda." },
+    {
+      "type": "navigation",
+      "options": [
+        { "label": "Correr para a sala esquerda e olhar pela janela", "destination": "boitata_janela" }
+      ]
+    }
+  ],
+
+  "boitata_janela": [
+    { "type": "background", "image": "sala_esquerda", "transition": "fade" },
+    { "type": "screen_effect", "effect": "boitata" },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "narration", "text": "Pela janela baixa, você vê uma imensa criatura serpentina feita inteiramente de brasas e fogo puro deslizando velozmente pela folhagem úmida." },
+    { "type": "thought", "text": "O fogo caminhando que a Carolina descreveu! A água da chuva evapora em vapor sibilante ao redor dele!" },
+    { "type": "narration", "text": "A serpente cósmica fita a janela com olhos incandescentes e segue em direção ao coração da mata nativa." },
+    { "type": "jump", "target": "cena3_batida_porta" }
+  ],
+
+  "cena3_batida_porta": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "narration", "text": "Três batidas firmes, pesadas e compassadas ecoam na porta central da cabana. Não há pressa, apenas uma presença avassaladora." },
+    { "type": "thought", "text": "Não é o Jefferson... nem a polícia... A maçaneta parece estar esquentando." },
+    { "type": "sfx", "file": "porta_abrindo.ogg" },
+    { "type": "show_sprite", "character": "curupira", "expression": "serio", "position": "center" },
+    { "type": "narration", "text": "A porta se abre sozinha para a chuva. Parado lá no fundo do vão, pequeno contra o breu da mata, um vulto de cabeleira acesa olha para dentro da guarita." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Guarda da floresta. O teu turno chegou à hora do julgamento." },
+    { "type": "narration", "text": "Ele atravessa o vão sem pressa. A chuva não o molha: evapora em fiapos de vapor antes de tocar seus ombros." },
+    { "type": "thought", "text": "O que é essa coisa?... Ele... não é humano..." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Os homens de machado vieram com ferro sangrar as perobas e afugentar os bichos do ninho. Sebastião vendeu o segredo das trilhas por ouro podre. A terra já o recolheu." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Mas você assumiu a vigília destas três noites. Agora, a mata fala através de mim pelo que você fez." },
+    { "type": "set_flag", "flag": "alma", "value": 0 },
+    { "type": "check_flag", "flag": "viu_silhueta_noite1", "if_true": "silhueta_lembrada", "if_false": "julgamento_numero" }
+  ],
+
+  "silhueta_lembrada": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Na primeira noite, você me viu pela janela alta. Teve medo, mas não abandonou o teu posto." },
+    { "type": "jump", "target": "julgamento_numero" }
+  ],
+
+  "julgamento_numero": [
+    { "type": "check_flag", "flag": "passou_numero_madeireira", "if_true": "numero_cobrado", "if_false": "julgamento_caminhao" }
+  ],
+
+  "numero_cobrado": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você entregou a Sebastião o número dos homens de machado. Não sabia o que fazia... mas a mata sentiu cada árvore que tombou por causa daquela ligação." },
+    { "type": "modify_var", "var": "alma", "amount": -1 },
+    { "type": "jump", "target": "julgamento_caminhao" }
+  ],
+
+  "julgamento_caminhao": [
+    { "type": "check_flag", "flag": "caminhao_apreendido", "if_true": "caminhao_reconhecido", "if_false": "julgamento_tiago" }
+  ],
+
+  "caminhao_reconhecido": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Os homens de farda que você chamou por causa do menino encontraram o caminhão carregado das nossas perobas. Até a lei dos homens serviu à floresta." },
+    { "type": "modify_var", "var": "alma", "amount": 1 },
+    { "type": "jump", "target": "julgamento_tiago" }
+  ],
+
+  "julgamento_tiago": [
+    { "type": "check_flag", "flag": "encontrou_tiago", "if_true": "tiago_salvo_reconhecido", "if_false": "tiago_perdido_cobrado" }
+  ],
+
+  "tiago_salvo_reconhecido": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você não permitiu que o pequeno perecesse na escuridão fria da mata. Quem protege as crias dos inocentes demonstra que tem alma limpa perante as árvores." },
+    { "type": "modify_var", "var": "alma", "amount": 2 },
+    { "type": "jump", "target": "julgamento_antonio_carolina" }
+  ],
+
+  "tiago_perdido_cobrado": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você ouviu o pranto de uma mãe desesperada e guardou o ouro nos bolsos do parque enquanto uma criança chorava perdida no breu dos troncos." },
+    { "type": "jump", "target": "julgamento_antonio_carolina" }
+  ],
+
+  "julgamento_antonio_carolina": [
+    { "type": "check_flag", "flag": "salvou_antonio", "if_true": "antonio_reconhecido", "if_false": "antonio_ignorado" }
+  ],
+
+  "antonio_reconhecido": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você estendeu a mão ao viajante cercado pela cheia das águas no lamaçal do lago." },
+    { "type": "modify_var", "var": "alma", "amount": 2 },
+    { "type": "jump", "target": "julgamento_carolina" }
+  ],
+
+  "antonio_ignorado": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você abandonou quem suplicava por socorro nas margens alagadas da lagoa." },
+    { "type": "jump", "target": "julgamento_carolina" }
+  ],
+
+  "julgamento_carolina": [
+    { "type": "check_flag", "flag": "carolina_confia", "if_true": "carolina_reconhecida", "if_false": "carolina_lembrada" }
+  ],
+
+  "carolina_reconhecida": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "A moça que você abrigou da chuva viu o que poucos veem. E você acreditou nela." },
+    { "type": "modify_var", "var": "alma", "amount": 1 },
+    { "type": "jump", "target": "conclusao_julgamento" }
+  ],
+
+  "carolina_lembrada": [
+    { "type": "dialogue", "speaker": "Curupira", "text": "A moça que você deixou na varanda, eu mesmo a guiei de volta pra casa pelo caminho dos bichos. Ela não voltará a confiar em quem veste farda." },
+    { "type": "jump", "target": "conclusao_julgamento" }
+  ],
+
+  "conclusao_julgamento": [
+    { "type": "check_flag", "flag": "encontrou_tiago", "if_true": "ramo_tiago_positivo", "if_false": "ramo_sem_tiago" }
+  ],
+
+  "ramo_tiago_positivo": [
+    { "type": "check_var", "var": "alma", "min": 4, "if_true": "final_guardiao_bom", "if_false": "final_vigilante_neutro" }
+  ],
+
+  "ramo_sem_tiago": [
+    { "type": "check_flag", "flag": "salvou_antonio", "if_true": "final_vigilante_neutro", "if_false": "final_furia" }
+  ],
+
+  "final_guardiao_bom": [
+    { "type": "show_sprite", "character": "curupira", "expression": "serio", "position": "center" },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você não é inimigo da floresta, guarda novato. Você usou a pouca força que tinha para cuidar dos que estavam perdidos e respeitou o mistério que habita esta mata." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Enquanto você estiver nesta guarita, a Serpente não cruzará teu caminho e as matas do Lago Azul terão paz." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Permaneça vigilante. A floresta o reconhece como seu Guardião." },
+    { "type": "hide_sprite", "character": "curupira" },
+    { "type": "narration", "text": "O fogo de sua cabeleira dissolve-se no ar como uma névoa dourada e perfumada de resina de pinho." },
+    { "type": "narration", "text": "A tempestade cessa repentinamente. O céu se abre em um azul límpido e o sol da aurora banha as águas calmas do Parque Lago Azul." },
+    { "type": "narration", "text": "DESFECHO ALCANÇADO: GUARDIÃO DA FLORESTA (Final Bom / Conciliador)." },
+    { "type": "jump", "target": "creditos_finais" }
+  ],
+
+  "final_vigilante_neutro": [
+    { "type": "show_sprite", "character": "curupira", "expression": "serio", "position": "center" },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você pesou cada vida como quem conta trocados de imposto. Não foi vilão, mas esteve com o coração fechado para as dores do parque." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "A mata poupará tua vida nesta noite. Mas você nunca mais dormirá em paz sem ouvir os passos no cascalho lá fora." },
+    { "type": "hide_sprite", "character": "curupira" },
+    { "type": "narration", "text": "O Curupira desaparece no breu da madrugada chuvosa." },
+    { "type": "narration", "text": "O turno termina. A guarita está fria e silenciosa, cercada pela névoa espessa que nunca se dissipa por completo." },
+    { "type": "narration", "text": "DESFECHO ALCANÇADO: VIGÍLIA INQUIETA (Final Neutro)." },
+    { "type": "jump", "target": "creditos_finais" }
+  ],
+
+  "final_furia": [
+    { "type": "show_sprite", "character": "curupira", "expression": "serio", "position": "center" },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você veio para cá com a arrogância dos que acham que a terra é feita para servir à ganância e ao descaso dos homens." },
+    { "type": "dialogue", "speaker": "Curupira", "text": "Você ignorou os que pediam socorro e se curvou ao medo e à burocracia vazia. Não há mais guarita para proteger os que são cegos." },
+    { "type": "screen_effect", "effect": "flash" },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "hide_sprite", "character": "curupira" },
+    { "type": "screen_effect", "effect": "chamas" },
+    { "type": "narration", "text": "Labaredas ancestrais sobem ao redor das quatro paredes da cabana. A mata reclama seu território na escuridão." },
+    { "type": "narration", "text": "DESFECHO ALCANÇADO: FÚRIA DA FLORESTA (Final Hostil)." },
+    { "type": "jump", "target": "creditos_finais" }
+  ],
+
+  "creditos_finais": [
+    { "type": "wait", "seconds": 1.5 },
+    { "type": "screen_effect", "effect": "chamas", "enabled": false },
+    { "type": "screen_effect", "effect": "blackout", "enabled": false },
+    { "type": "hide_all_sprites" },
+    { "type": "narration", "text": "Obrigado por jogar THE SOUL OF THE FOREST." },
+    { "type": "narration", "text": "Desenvolvido em Python + Pygame puro · Trabalho acadêmico · Parque Lago Azul, Campo Mourão - PR." },
+    { "type": "end" }
+  ]
+}

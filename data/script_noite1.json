@@ -1,0 +1,348 @@
+{
+  "_leia_me": "Roteiro da Noite 1 — Introdução, Aprendizado e os Primeiros Sinais.",
+
+  "cena1": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "music", "file": "ambiente_chuva.ogg" },
+    { "type": "narration", "text": "Uma chuva forte cai lá fora. A lamparina ilumina fracamente a pequena sala da guarita." },
+    { "type": "sfx", "file": "porta_abrindo.ogg" },
+    { "type": "show_sprite", "character": "jefferson", "expression": "sorrindo", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Tá um frio dos infernos lá fora, logo virão as tempestades, hahahah!" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Ah, você deve ser o cara novo, muito prazer. Meu nome é Jefferson, trabalho aqui já tem uns 3 anos." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Muito prazer, ainda não tinha conhecido meus novos colegas." },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Hahah! Bom, na verdade, não é muita gente, apenas eu, você e o Sebastião. Eu já falei para chamarem mais gente, mas aqueles merdas da prefeitura não nos ouvem... (Pigarreia). Desculpe, não vou jogar minhas reclamações em você logo no primeiro dia." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Tá tranquilo, já trabalhei em lugares assim, sei bem como é..." },
+    { "type": "enable_hud" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Ah, ótimo! Então não vai ter muitas dificuldades por aqui. O turno da noite aqui é simples, mas não descuide. Você atende os chamados no rádio e telefone, registra qualquer ocorrência no computador e administra nossa verba operacional. Veja, toda decisão que você toma custa para o parque. Por sorte, temos umas reservas sobrando." },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Pelo telefone, você pode entrar em contato com os nossos fornecedores quando precisar de algum auxílio. Os números de cada um estão salvos no computador. Eu e Sebastião poderemos entrar em contato com você também, caso seja necessário. Alguma dúvida?" },
+    { "type": "jump", "target": "cena1_escolhas" }
+  ],
+
+  "cena1_escolhas": [
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Costumam acontecer muitos incidentes no parque?",
+          "requires_flag_off": "perguntou_incidentes_jefferson",
+          "bloqueio": "Já perguntou",
+          "set_flag": "perguntou_incidentes_jefferson",
+          "jump": "cena1_opcao1"
+        },
+        {
+          "text": "Há algo mais com que eu deva me preocupar?",
+          "requires_flag_off": "perguntou_gerador_jefferson",
+          "bloqueio": "Já perguntou",
+          "set_flag": "perguntou_gerador_jefferson",
+          "jump": "cena1_opcao2"
+        },
+        { "text": "Sem mais dúvidas. Pode deixar tudo comigo!", "jump": "cena1_opcao3" }
+      ]
+    }
+  ],
+
+  "cena1_opcao1": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "serio", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Hahah! Vou te contar uma coisa, mas fica só entre nós..." },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Se você pesquisar os níveis de incidentes do parque, vai ver um número bem pequeno de casos. Mas não se engane... A verdade é que boa parte das coisas são acobertadas para não gastar os recursos do Parque e não afetar sua reputação." },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Tem a história de um homem que foi encontrado carbonizado perto de uma caverna na área leste do Parque. Pobre homem... Mas quem ficou sabendo? Só eu, Sebastião e o Tomás, nosso líder do corpo de bombeiros. Ah, e claro, os malditos donos desse lugar..." },
+    { "type": "thought", "text": "Se ele odeia tanto assim esse lugar e os seus donos, por que não vai embora?" },
+    { "type": "jump", "target": "cena1_escolhas" }
+  ],
+
+  "cena1_opcao2": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "preocupado", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Ah, sim! Tem. Só mais uma coisa: do lado direito da cabana tem o nosso gerador de energia. É bom sempre dar uma olhada nele, ver se a tensão está boa. Já aconteceu de metade do Parque ficar sem luz por causa de falhas nele. Inclusive a sua sala vai ficar toda escura se não cuidar disso. Mas às vezes ele trava de repente, pode ser inevitável..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "E o que devo fazer caso ele pare?" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Há um pouco de combustível adicional ali no lado esquerdo. Pode usá-lo. Deve bastar para recuperar a energia." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Certo, obrigado." },
+    { "type": "jump", "target": "cena1_escolhas" }
+  ],
+
+  "cena1_opcao3": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "sorrindo", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Gostei da disposição, novato! Dá uma olhada no terminal antes de eu descer pra ronda externa." },
+    { "type": "jump", "target": "cena1_tutorial_pc" }
+  ],
+
+  "cena1_tutorial_pc": [
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Cheque o terminal do computador. Tem relatos de caminhão sem placa na estrada velha." },
+    { "type": "task", "id": "conferir_denuncias", "description": "Consultar ocorrências no terminal CRT" },
+    { "type": "computer", "tab": "denuncias", "on_close": "cena1_pos_tutorial" }
+  ],
+
+  "cena1_pos_tutorial": [
+    { "type": "show_sprite", "character": "jefferson", "expression": "serio", "position": "center" },
+    { "type": "dialogue", "speaker": "Jefferson", "text": "Viu só? Fique esperto. Vou fazer a ronda externa na portaria sul. O Sebastião deve ligar logo mais." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Até mais!" },
+    { "type": "hide_sprite", "character": "jefferson" },
+    { "type": "narration", "text": "A porta bate. Jefferson desce para a chuva. O silêncio na cabana é quebrado apenas pelo trotar contínuo das gotas na janela." },
+    { "type": "wait", "seconds": 1.2 },
+    { "type": "jump", "target": "cena2_ligacao_sebastiao" }
+  ],
+
+  "cena2_ligacao_sebastiao": [
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Sebastião", "description": "Guarda veterano do setor norte", "on_atender": "cena2_atendeu_sebastiao", "on_ignorar": "cena2_ignorou_sebastiao" }
+  ],
+
+  "cena2_atendeu_sebastiao": [
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Oi, Clayton..." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Ahn... Clayton?..." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Ah... Esqueci... Você é o cara novo. Meu nome é Sebastião." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Ótimo. Então podemos cortar as formalidades e apertos de mão. Viu, preciso da sua ajuda. Não ache que porque é seu primeiro dia vai ficar aí só esquentando a cadeira. Preciso que você abra a planilha no computador e me passe o número da Madeireira Vale Verde. Antigamente a gente tinha que decorar todos os números, não tinha isso de computador não. Eles colocam cada vez mais dessas tecnologias num parque! Que sentido faz isso? Enfim, me passe logo o número." },
+    { "type": "task", "id": "passar_numero", "description": "Checar a planilha e passar o número dos madeireiros" },
+    { "type": "computer", "tab": "planilha", "on_close": "cena2_pos_planilha" }
+  ],
+
+  "cena2_ignorou_sebastiao": [
+    { "type": "thought", "text": "Melhor não atender agora. Mas o telefone toca até o sinal cair... Sebastião vai ficar fulo da vida." },
+    { "type": "jump", "target": "cena3_blackout" }
+  ],
+
+  "cena2_pos_planilha": [
+    { "type": "thought", "text": "Achei na planilha: Madeireira Vale Verde S/A — (44) 99812-4011." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Sebastião, anota aí: Madeireira Vale Verde, telefone (44) 99812-4011." },
+    { "type": "set_flag", "flag": "passou_numero_madeireira", "value": true },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Anotado. Se precisar de mim, tem meu número. Mas, por favor, novato, não precise. Desligo." },
+    { "type": "jump", "target": "cena3_blackout" }
+  ],
+
+  "cena3_blackout": [
+    { "type": "wait", "seconds": 0.8 },
+    { "type": "sfx", "file": "queda_energia.ogg" },
+    { "type": "screen_effect", "effect": "flash" },
+    { "type": "background", "image": "sala_centro_escura", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout" },
+    { "type": "dialogue", "speaker": "Eu", "text": "Ah, tava demorando... Mas peraí: o gerador devia ter assumido a carga sozinho." },
+    { "type": "thought", "text": "O gerador a diesel fica na sala direita. Se ele não pegou, ou tá sem combustível, ou quebrou de vez." },
+    { "type": "jump", "target": "cena3_guarita_escura" }
+  ],
+
+  "cena3_guarita_escura": [
+    {
+      "type": "navigation",
+      "options": [
+        { "label": "Ir para a direita (gerador)", "destination": "cena3_direita" },
+        { "label": "Ir para a esquerda (armário de ferramentas)", "destination": "cena3_esquerda" }
+      ]
+    }
+  ],
+
+  "cena3_direita": [
+    { "type": "background", "image": "sala_direita", "transition": "fade" },
+    { "type": "check_flag", "flag": "conheceu_gerador", "if_true": "cena3_gerador_menu", "if_false": "cena3_primeira_vez_gerador" }
+  ],
+
+  "cena3_primeira_vez_gerador": [
+    { "type": "set_flag", "flag": "conheceu_gerador", "value": true },
+    { "type": "screen_effect", "effect": "shake" },
+    { "type": "narration", "text": "Um trovão estoura bem em cima da guarita. O relâmpago clareia a janela alta por uma fração de segundo." },
+    {
+      "type": "choice",
+      "options": [
+        { "text": "Olhar para a janela alta", "jump": "cena3_olhou_janela" },
+        { "text": "Não desgrudar os olhos do gerador", "jump": "cena3_nao_olhou" }
+      ]
+    }
+  ],
+
+  "cena3_olhou_janela": [
+    { "type": "screen_effect", "effect": "silhueta" },
+    { "type": "set_flag", "flag": "viu_silhueta_noite1", "value": true },
+    { "type": "narration", "text": "Há um vulto escuro, humanoide e imóvel, encostado nas árvores do lado de fora." },
+    { "type": "thought", "text": "Tem alguém lá fora... parado... me encarando no escuro?!" },
+    { "type": "jump", "target": "cena3_sebastiao_gerador" }
+  ],
+
+  "cena3_nao_olhou": [
+    { "type": "thought", "text": "Não é hora de caçar assombração. O gerador primeiro." },
+    { "type": "jump", "target": "cena3_sebastiao_gerador" }
+  ],
+
+  "cena3_sebastiao_gerador": [
+    { "type": "show_sprite", "character": "sebastiao", "expression": "carrancudo", "position": "center" },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "O que você tá fazendo plantado aí no escuro, novato?! O gerador tá bem na sua frente." },
+    { "type": "check_flag", "flag": "viu_silhueta_noite1", "if_true": "cena3_contou_vulto", "if_false": "cena3_instrucao_diesel" }
+  ],
+
+  "cena3_contou_vulto": [
+    { "type": "dialogue", "speaker": "Eu", "text": "Sebastião! Ah, é só você..." },
+    { "type": "narration", "text": "Você respira aliviado." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Tinha... tinha alguém na janela alta, parado, olhando pra cá!" },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Não tem ninguém. É só o mato se mexendo com o vento. Guarda novato vê bicho em toda sombra." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Pode ser algum turista que ficou no parque até tarde." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Se for, ele virá nos procurar cedo ou tarde." },
+    { "type": "jump", "target": "cena3_instrucao_diesel" }
+  ],
+
+  "cena3_instrucao_diesel": [
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Preocupa é com o tanque desse gerador, que tá raspando o fundo. Tem um galão de diesel no armário da sala esquerda." },
+    { "type": "dialogue", "speaker": "Sebastião", "text": "Busca o galão, despeja no bocal e puxa o cabo de arranque. Eu tenho ronda pra fazer." },
+    { "type": "hide_sprite", "character": "sebastiao" },
+    { "type": "narration", "text": "Sebastião some pelo corredor com a lanterna, resmungando." },
+    { "type": "jump", "target": "cena3_gerador_painel" }
+  ],
+
+  "cena3_gerador_painel": [
+    { "type": "narration", "text": "O gerador é um bicho velho de partida manual, com o cabo de arranque pendurado na lateral. O ponteiro do tanque está encostado no vermelho." },
+    { "type": "jump", "target": "cena3_gerador_menu" }
+  ],
+
+  "cena3_gerador_menu": [
+    {
+      "type": "choice",
+      "options": [
+        { "text": "Abastecer o gerador com o galão de diesel", "requires_var": "diesel_galoes", "requires_min": 1, "bloqueio": "Você não está com o galão", "modify_var": "diesel_galoes", "amount": -1, "jump": "cena3_abastecer" },
+        { "text": "Puxar o cabo de arranque", "jump": "cena3_partida" },
+        { "text": "Voltar para a sala central", "jump": "cena3_guarita_escura" }
+      ]
+    }
+  ],
+
+  "cena3_abastecer": [
+    { "type": "narration", "text": "Você encaixa o bico no bocal e despeja os vinte litros. O cheiro de diesel toma a sala e o ponteiro do tanque sobe até pouco acima da metade." },
+    { "type": "modify_var", "var": "gerador_tanque", "amount": 45 },
+    { "type": "thought", "text": "Agora é puxar o arranque e torcer." },
+    { "type": "jump", "target": "cena3_gerador_menu" }
+  ],
+
+  "cena3_partida": [
+    { "type": "check_var", "var": "gerador_tanque", "min": 20, "if_true": "cena3_gerador_liga", "if_false": "cena3_gerador_falha" }
+  ],
+
+  "cena3_gerador_falha": [
+    { "type": "narration", "text": "Você firma o pé e puxa o cabo. O motor tosse duas vezes, cospe uma fumaça branca e morre. Na terceira puxada nem isso." },
+    { "type": "thought", "text": "Tanque no fundo. Sem diesel esse motor não pega nem rezando." },
+    { "type": "jump", "target": "cena3_gerador_menu" }
+  ],
+
+  "cena3_gerador_liga": [
+    { "type": "narration", "text": "Dessa vez o motor pega, engasga e firma num ronco grave que faz o assoalho vibrar. As lâmpadas acendem uma a uma, trêmulas." },
+    { "type": "set_flag", "flag": "gerador_ligado", "value": true },
+    { "type": "jump", "target": "cena3_luz_volta" }
+  ],
+
+  "cena3_esquerda": [
+    { "type": "background", "image": "sala_esquerda", "transition": "fade" },
+    { "type": "narration", "text": "A luz da lua prateia o armário de ferramentas aberto. Entre panos e chaves está o galão de diesel reserva; numa caixinha ao lado, os fusíveis." },
+    { "type": "jump", "target": "cena3_armario_menu" }
+  ],
+
+  "cena3_armario_menu": [
+    {
+      "type": "choice",
+      "options": [
+        { "text": "Pegar o galão de diesel reserva", "requires_flag_off": "galao_retirado", "bloqueio": "O armário não tem outro galão", "set_flag": "galao_retirado", "modify_var": "diesel_galoes", "amount": 1, "jump": "cena3_pegou_galao" },
+        { "text": "Pegar um fusível reserva", "requires_flag_off": "pegou_fusivel", "bloqueio": "Já está no seu bolso", "set_flag": "pegou_fusivel", "jump": "cena3_pegou_fusivel" },
+        { "text": "Voltar para a sala central", "jump": "cena3_guarita_escura" }
+      ]
+    }
+  ],
+
+  "cena3_pegou_galao": [
+    { "type": "narration", "text": "Você levanta o galão de vinte litros pela alça. Pesa como chumbo e balança feito pêndulo a cada passo." },
+    { "type": "thought", "text": "Agora é levar isso até o gerador, na sala direita." },
+    { "type": "jump", "target": "cena3_armario_menu" }
+  ],
+
+  "cena3_pegou_fusivel": [
+    { "type": "narration", "text": "Você guarda um fusível de vidro no bolso do colete." },
+    { "type": "thought", "text": "Nunca se sabe quando um desses salva a noite." },
+    { "type": "jump", "target": "cena3_armario_menu" }
+  ],
+
+  "cena3_luz_volta": [
+    { "type": "background", "image": "sala_centro", "transition": "fade" },
+    { "type": "screen_effect", "effect": "blackout", "enabled": false },
+    { "type": "hide_all_sprites" },
+    { "type": "dialogue", "speaker": "Eu", "text": "A luz voltou... mas o clima aqui dentro ficou pesado." },
+    { "type": "jump", "target": "cena4_eduardo" }
+  ],
+
+  "cena4_eduardo": [
+    { "type": "sfx", "file": "porta_abrindo.ogg" },
+    { "type": "show_sprite", "character": "eduardo", "expression": "debochado", "position": "center" },
+    { "type": "dialogue", "speaker": "Eduardo", "text": "E aí, chefia... chuva braba lá fora, hein? Só entrei pra me proteger debaixo da varanda." },
+    { "type": "thought", "text": "Ele cheira fortemente a maconha. É novo demais para estar sozinho aqui a essa hora." },
+    { "type": "dialogue", "speaker": "Eu", "text": "Você sabe que é proibido fumar e transitar nas dependências do parque depois das 22h." },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Acionar a Polícia Ambiental e formalizar infração (-R$ 50)",
+          "modify_money": -50,
+          "set_flag": "chamou_autoridades_eduardo",
+          "jump": "eduardo_policia"
+        },
+        {
+          "text": "Confiscar o material, dar uma advertência e mandar para casa",
+          "jump": "eduardo_liberado"
+        }
+      ]
+    }
+  ],
+
+  "eduardo_policia": [
+    { "type": "show_sprite", "character": "eduardo", "expression": "nervoso", "position": "center" },
+    { "type": "dialogue", "speaker": "Eduardo", "text": "Pô, vai sujar meu nome com a viatura por causa de um baseado?! Vocês guardas são tudo cão de guarda de árvore!" },
+    { "type": "narration", "text": "A viatura da patrulha confirma o chamado pelo rádio. A taxa de deslocamento custou R$ 50 do orçamento operacional." },
+    { "type": "hide_sprite", "character": "eduardo" },
+    { "type": "thought", "text": "Fiz o que o regulamento manda. Mas o Jefferson vai chiar se souber que gastei verba com isso." },
+    { "type": "jump", "target": "cena5_ricardo" }
+  ],
+
+  "eduardo_liberado": [
+    { "type": "show_sprite", "character": "eduardo", "expression": "nervoso", "position": "center" },
+    { "type": "dialogue", "speaker": "Eduardo", "text": "Tá... tá bom, tô indo embora pela trilha da ponte. Valeu por não embaçar, tio. Fico te devendo uma." },
+    { "type": "hide_sprite", "character": "eduardo" },
+    { "type": "thought", "text": "Menos burocracia e menos custo para o parque. Espero que ele volte seguro pra casa com esse temporal." },
+    { "type": "jump", "target": "cena5_ricardo" }
+  ],
+
+  "cena5_ricardo": [
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "sfx", "file": "telefone_tocando.ogg" },
+    { "type": "phone_incoming", "caller": "Ricardo", "description": "Cobrança de taxa de manutenção", "on_atender": "ricardo_conversa", "on_ignorar": "fim_noite1" }
+  ],
+
+  "ricardo_conversa": [
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Alô, guarda da noite. Aqui é o Ricardo, da manutenção da rede externa." },
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Tem uma taxa emergencial de conservação pendente de R$ 100 pros geradores deste mês. Se você aprovar o empenho agora, garanto suporte técnico se o temporal arrebentar a fiação." },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Aprovar e pagar a taxa emergencial (-R$ 100)",
+          "modify_money": -100,
+          "set_flag": "pagou_ricardo",
+          "jump": "ricardo_pagou"
+        },
+        {
+          "text": "Recusar o pagamento e manter a verba reservada",
+          "jump": "ricardo_recusou"
+        }
+      ]
+    }
+  ],
+
+  "ricardo_pagou": [
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Negócio fechado, novato. A equipe tá de prontidão. Qualquer estouro na rede, a gente segura as pontas." },
+    { "type": "thought", "text": "R$ 100 a menos nos cofres do parque, mas pelo menos temos retaguarda técnica." },
+    { "type": "jump", "target": "fim_noite1" }
+  ],
+
+  "ricardo_recusou": [
+    { "type": "dialogue", "speaker": "Ricardo", "text": "Tudo bem, você quem sabe. Mas se a linha cair de vez no clímax do temporal, não venha dizer que não avisei." },
+    { "type": "thought", "text": "Economizei R$ 100, mas sinto que fiz um inimigo desnecessário." },
+    { "type": "jump", "target": "fim_noite1" }
+  ],
+
+  "fim_noite1": [
+    { "type": "wait", "seconds": 1.0 },
+    { "type": "save_game" },
+    { "type": "narration", "text": "Os primeiros raios da manhã despontam tímidos por trás da serra úmida." },
+    { "type": "narration", "text": "O primeiro turno noturno foi concluído com sucesso. Progresso salvo automaticamente." },
+    { "type": "end" }
+  ]
+}

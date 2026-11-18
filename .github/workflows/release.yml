@@ -1,0 +1,59 @@
+# Gera o executável do Windows e publica na página de Releases.
+#
+#   git tag v1.0.0
+#   git push origin v1.0.0      → compila e cria a Release "v1.0.0" com o .exe
+#
+# Também dá pra rodar manualmente (aba Actions → "Release do jogo" → Run workflow):
+# nesse caso o .exe fica só como artefato da execução, sem criar Release.
+
+name: Release do jogo
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: python -m pip install "pygame>=2.5" pyinstaller pillow
+
+      - name: Gerar ícone
+        run: python -c "from PIL import Image; Image.open('assets/ui/icone_telefone.png').convert('RGBA').save('icone.ico', sizes=[(256,256),(64,64),(32,32),(16,16)])"
+
+      - name: Empacotar com PyInstaller
+        shell: cmd
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name TheSoulOfTheForest --icon icone.ico
+          --add-data "data;data"
+          --add-data "assets\backgrounds;assets\backgrounds"
+          --add-data "assets\sprites;assets\sprites"
+          --add-data "assets\ui;assets\ui"
+          --add-data "assets\music;assets\music"
+          --add-data "assets\sfx;assets\sfx"
+          main.py
+
+      - name: Guardar o .exe como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheSoulOfTheForest-windows
+          path: dist/TheSoulOfTheForest.exe
+
+      - name: Publicar na Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/TheSoulOfTheForest.exe
+          generate_release_notes: true

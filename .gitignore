@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Ambientes virtuais (jogo e build do .exe)
+.venv/
+.venv-build/
+venv/
+
+# ---------------------------------------------------------------- Build (PyInstaller / gerar_exe.bat)
+build/
+dist/
+*.spec
+icone.ico
+
+# ---------------------------------------------------------------- Gerados pelo jogo / ferramentas
+savegame.json
+capturas/
+assets/_referencia/
+
+# ---------------------------------------------------------------- Editores / SO
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

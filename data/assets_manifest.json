@@ -1,0 +1,440 @@
+{
+  "_leia_me": "Contrato de imagens do jogo. O codigo NUNCA usa nomes de arquivo soltos: ele pede um ID daqui. A ficha de arte de cada imagem (o que precisa estar em quadro, paleta, variacoes) esta em docs/ — veja o campo 'doc' de cada entrada. Rode 'python tools/checar_assets.py' para ver o que falta e se os tamanhos estao no padrao.",
+  "specs": {
+    "backgrounds": {
+      "pasta": "assets/backgrounds",
+      "canvas": [
+        320,
+        180
+      ],
+      "escala": 4,
+      "tamanho_final": [
+        1280,
+        720
+      ],
+      "formato": "PNG indexado, sem transparencia",
+      "observacao": "Entregue em 320x180. Nada de detalhe essencial abaixo de y=115 (logico): a caixa de dialogo cobre de y=120 a y=170."
+    },
+    "sprites": {
+      "pasta": "assets/sprites",
+      "canvas": [
+        135,
+        135
+      ],
+      "escala": 4,
+      "enquadramento": "BUSTO — do peito para cima, base encostando na borda inferior do canvas, sem linha transparente embaixo",
+      "formato": "PNG com alpha binario",
+      "observacao": "A altura do personagem DENTRO do canvas (campo 'altura_canvas') define quem e maior em cena."
+    },
+    "ui": {
+      "pasta": "assets/ui",
+      "formato": "PNG com alpha",
+      "observacao": "Todos opcionais: sem o arquivo, o jogo desenha a versao vetorial equivalente."
+    },
+    "pixel_art": {
+      "escala": 4,
+      "regra": "1 pixel logico = 4 pixels na tela. O jogo amplia por vizinho mais proximo (nearest neighbor), sem suavizacao. Entregue SEMPRE no tamanho logico.",
+      "sem_anti_aliasing": true,
+      "alpha_binario": true,
+      "cores_max": {
+        "sprites": 32,
+        "backgrounds": 48
+      },
+      "doc": "docs/README.md"
+    }
+  },
+  "backgrounds": {
+    "sala_centro": {
+      "arquivo": "sala_centro.png",
+      "descricao": "Sala principal da guarita: mesa, monitor verde-fosforo, telefone, lamparina, porta central.",
+      "noites": [
+        1,
+        2,
+        3
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        24,
+        30,
+        26
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/sala_centro.md"
+    },
+    "sala_direita": {
+      "arquivo": "sala_direita.png",
+      "descricao": "Lado direito: gerador metalico, janela alta com arvores escuras ao fundo.",
+      "noites": [
+        1,
+        2,
+        3
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        26,
+        26,
+        34
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/sala_direita.md"
+    },
+    "sala_esquerda": {
+      "arquivo": "sala_esquerda.png",
+      "descricao": "Lado esquerdo: armario de madeira, janela baixa com lua e arvores.",
+      "noites": [
+        1,
+        2,
+        3
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        20,
+        24,
+        38
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/sala_esquerda.md"
+    },
+    "sala_centro_escura": {
+      "arquivo": "sala_centro_escura.png",
+      "descricao": "Mesma sala central sem energia — iluminada so pela lamparina (halo ambar no centro, resto quase preto).",
+      "noites": [
+        1
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        10,
+        10,
+        12
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/sala_centro_escura.md"
+    },
+    "tela_computador": {
+      "arquivo": "tela_computador.png",
+      "descricao": "Terminal verde-sobre-preto em tela cheia (moldura do monitor + brilho de CRT). O texto das tarefas e desenhado por cima pelo codigo.",
+      "noites": [
+        1,
+        2,
+        3
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        0,
+        26,
+        0
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/tela_computador.md"
+    },
+    "tela_telefone": {
+      "arquivo": "tela_telefone.png",
+      "descricao": "Fundo escuro do celular/telefone: moldura e area vazia. Nome do contato e botoes sao desenhados por cima.",
+      "noites": [
+        1,
+        2,
+        3
+      ],
+      "obrigatorio": true,
+      "cor_placeholder": [
+        12,
+        12,
+        20
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/tela_telefone.md"
+    },
+    "menu_titulo": {
+      "arquivo": "menu_titulo.png",
+      "descricao": "Arte da tela-titulo: entrada do parque a noite, mata fechada, luz distante. (Nao consta no documento — sugestao.)",
+      "noites": [],
+      "obrigatorio": false,
+      "cor_placeholder": [
+        6,
+        14,
+        10
+      ],
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/cenarios/menu_titulo.md"
+    }
+  },
+  "sprites": {
+    "jefferson_sorrindo": {
+      "arquivo": "jefferson_sorrindo.png",
+      "personagem": "Jefferson",
+      "expressao": "sorrindo",
+      "altura_relativa": 0.8333,
+      "descricao": "Guarda veterano, bem-humorado. Uniforme molhado de chuva na Noite 1.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 112,
+      "doc": "docs/personagens/jefferson.md"
+    },
+    "jefferson_serio": {
+      "arquivo": "jefferson_serio.png",
+      "personagem": "Jefferson",
+      "expressao": "serio",
+      "altura_relativa": 0.8333,
+      "descricao": "Mesmo personagem, expressao neutra/seria.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 112,
+      "doc": "docs/personagens/jefferson.md"
+    },
+    "jefferson_preocupado": {
+      "arquivo": "jefferson_preocupado.png",
+      "personagem": "Jefferson",
+      "expressao": "preocupado",
+      "altura_relativa": 0.8333,
+      "descricao": "Sobrancelhas erguidas, tensao — usado quando o clima vira.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 112,
+      "doc": "docs/personagens/jefferson.md"
+    },
+    "sebastiao_carrancudo": {
+      "arquivo": "sebastiao_carrancudo.png",
+      "personagem": "Sebastião",
+      "expressao": "carrancudo",
+      "altura_relativa": 0.8444,
+      "descricao": "Guarda ranzinza, mais velho, capa de chuva. Expressao padrao.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 114,
+      "doc": "docs/personagens/sebastiao.md"
+    },
+    "sebastiao_surpreso": {
+      "arquivo": "sebastiao_surpreso.png",
+      "personagem": "Sebastião",
+      "expressao": "surpreso",
+      "altura_relativa": 0.8444,
+      "descricao": "Olhos arregalados — reacao ao blecaute/silhueta.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 114,
+      "doc": "docs/personagens/sebastiao.md"
+    },
+    "sebastiao_irritado": {
+      "arquivo": "sebastiao_irritado.png",
+      "personagem": "Sebastião",
+      "expressao": "irritado",
+      "altura_relativa": 0.8444,
+      "descricao": "Bravo, sarcastico.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 114,
+      "doc": "docs/personagens/sebastiao.md"
+    },
+    "carolina_assustada": {
+      "arquivo": "carolina_assustada.png",
+      "personagem": "Carolina",
+      "expressao": "assustada",
+      "altura_relativa": 0.8222,
+      "descricao": "Visitante que bate na porta na Noite 2, encharcada e em panico.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 111,
+      "doc": "docs/personagens/carolina.md"
+    },
+    "carolina_timida": {
+      "arquivo": "carolina_timida.png",
+      "personagem": "Carolina",
+      "expressao": "timida",
+      "altura_relativa": 0.8222,
+      "descricao": "Encolhida, olhar baixo — ela gagueja ao falar.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 111,
+      "doc": "docs/personagens/carolina.md"
+    },
+    "carolina_aliviada": {
+      "arquivo": "carolina_aliviada.png",
+      "personagem": "Carolina",
+      "expressao": "aliviada",
+      "altura_relativa": 0.8222,
+      "descricao": "Tensao cedendo, meio sorriso.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 111,
+      "doc": "docs/personagens/carolina.md"
+    },
+    "curupira_serio": {
+      "arquivo": "curupira_serio.png",
+      "personagem": "Curupira",
+      "expressao": "serio",
+      "altura_relativa": 0.9333,
+      "descricao": "Entidade do folclore: cabelos de fogo, olhar solene. Guardiao da mata, digno — NAO monstruoso.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 126,
+      "doc": "docs/personagens/curupira.md"
+    },
+    "eduardo_debochado": {
+      "arquivo": "eduardo_debochado.png",
+      "personagem": "Eduardo",
+      "expressao": "debochado",
+      "altura_relativa": 0.8,
+      "descricao": "Adolescente tentando parecer durao, roupa larga, sorriso torto.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 108,
+      "doc": "docs/personagens/eduardo.md"
+    },
+    "eduardo_nervoso": {
+      "arquivo": "eduardo_nervoso.png",
+      "personagem": "Eduardo",
+      "expressao": "nervoso",
+      "altura_relativa": 0.8,
+      "descricao": "A pose cai quando a policia e mencionada.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 108,
+      "doc": "docs/personagens/eduardo.md"
+    },
+    "tiago_assustado": {
+      "arquivo": "tiago_assustado.png",
+      "personagem": "Tiago",
+      "expressao": "assustado",
+      "altura_relativa": 0.6222,
+      "descricao": "Crianca perdida na mata (filho da Vera). Menor em cena que os adultos.",
+      "obrigatorio": true,
+      "canvas": [
+        135,
+        135
+      ],
+      "altura_canvas": 84,
+      "doc": "docs/personagens/tiago.md"
+    }
+  },
+  "efeitos": {
+    "silhueta_janela": {
+      "arquivo": "silhueta_janela.png",
+      "pasta": "assets/sprites",
+      "descricao": "Close da janela alta com o vulto do lado de fora. Aparece por 2,4 s acima da caixa de dialogo, junto com um relampago (screen_effect \"silhueta\", Noite 1).",
+      "altura_relativa": 0.5,
+      "obrigatorio": false,
+      "canvas": [
+        90,
+        90
+      ],
+      "doc": "docs/efeitos.md"
+    },
+    "boitata_feixe": {
+      "arquivo": "boitata_feixe.png",
+      "pasta": "assets/sprites",
+      "descricao": "Feixe/serpente de luz laranja-vermelha que atravessa a janela na horizontal. Se ausente, o codigo desenha um gradiente procedural.",
+      "altura_relativa": 0.3,
+      "obrigatorio": false,
+      "canvas": [
+        105,
+        54
+      ],
+      "doc": "docs/efeitos.md"
+    },
+    "vinheta_lamparina": {
+      "arquivo": "vinheta_lamparina.png",
+      "pasta": "assets/ui",
+      "descricao": "Vinheta 1280x720: preto nas bordas com um circulo transparente/ambar no centro. Usada no blecaute. Se ausente, e gerada por codigo.",
+      "obrigatorio": false,
+      "canvas": [
+        320,
+        180
+      ],
+      "doc": "docs/efeitos.md"
+    }
+  },
+  "ui": {
+    "logo_titulo": {
+      "arquivo": "logo_titulo.png",
+      "descricao": "Logotipo do jogo para a tela-titulo (fundo transparente, ~800x220).",
+      "obrigatorio": false
+    },
+    "icone_telefone": {
+      "arquivo": "icone_telefone.png",
+      "descricao": "Icone de telefone tocando (128x128). Desenhado em 96x96 entre o nome de quem liga e os botoes, tremendo no ritmo do toque.",
+      "obrigatorio": false
+    },
+    "caixa_dialogo": {
+      "arquivo": "caixa_dialogo.png",
+      "descricao": "Moldura da caixa de dialogo (1200x200). Se ausente, o codigo desenha o retangulo preto semitransparente.",
+      "obrigatorio": false
+    },
+    "botao_normal": {
+      "arquivo": "botao_normal.png",
+      "descricao": "Botao de menu/escolha em repouso (9-slice, bordas de 12px). Gerado no SpriteCook.",
+      "obrigatorio": false
+    },
+    "botao_hover": {
+      "arquivo": "botao_hover.png",
+      "descricao": "Botao em foco/hover, borda ambar acesa. Gerado no SpriteCook.",
+      "obrigatorio": false
+    },
+    "botao_desabilitado": {
+      "arquivo": "botao_desabilitado.png",
+      "descricao": "Botao trancado (sem verba ou item). Gerado no SpriteCook.",
+      "obrigatorio": false
+    },
+    "cursor": {
+      "arquivo": "cursor.png",
+      "descricao": "Ponteiro do mouse: seta de madeira com ponta em brasa. Gerado no SpriteCook.",
+      "obrigatorio": false
+    }
+  }
+}
