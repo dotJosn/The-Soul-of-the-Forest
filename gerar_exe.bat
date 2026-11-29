@@ -4,11 +4,14 @@ REM  Gera o executavel de "The Soul of the Forest" (Windows)
 REM  Basta dar dois cliques. Resultado: dist\TheSoulOfTheForest.exe
 REM ============================================================
 setlocal
-cd /d "%~dp0"
+REM pushd (e nao "cd /d") funciona tambem a partir de \\wsl.localhost\...
+pushd "%~dp0"
 
+REM Testa executando de verdade: o "python.exe" da pasta WindowsApps e so um
+REM atalho para a Microsoft Store e passaria num simples "where python".
 set PY=
-where py >nul 2>nul && set PY=py -3
-if not defined PY ( where python >nul 2>nul && set PY=python )
+py -3 -c "import sys" >nul 2>nul && set PY=py -3
+if not defined PY ( python -c "import sys" >nul 2>nul && set PY=python )
 if not defined PY (
   echo [ERRO] Python nao encontrado. Instale em https://www.python.org/downloads/
   echo        ^(marque "Add python.exe to PATH"^) e rode este arquivo de novo.

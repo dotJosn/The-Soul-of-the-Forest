@@ -12,7 +12,7 @@ os.environ.setdefault("SDL_RENDER_SCALE_QUALITY", "0")
 
 import config
 from config import (
-    SCREEN_WIDTH, SCREEN_HEIGHT, FPS, TITLE, FONT_PATH, BASE_DIR, STARTING_MONEY,
+    SCREEN_WIDTH, SCREEN_HEIGHT, FPS, TITLE, FONT_PATH, SAVE_DIR, STARTING_MONEY,
     FONT_SIZE_DIALOG, FONT_SIZE_NAME, FONT_SIZE_HUD, FONT_SIZE_TITLE, FONT_SIZE_SUBTITLE,
     WHITE, AMBER,
 )
@@ -30,7 +30,14 @@ class Game:
         except pygame.error:
             print("[audio] mixer indisponível — o jogo roda sem som.")
 
-        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        # A janela já nasce SCALED: trocar de uma janela comum para
+        # FULLSCREEN|SCALED no meio do jogo exige outro renderer e, no Windows,
+        # o SDL recusa ("failed to create renderer"). Com SCALED desde o
+        # início, o F11 só alterna tela cheia, mantendo o pixel art 1280x720.
+        try:
+            self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SCALED)
+        except pygame.error:
+            self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption(TITLE)
         self.clock = pygame.time.Clock()
         self.running = True
@@ -125,13 +132,22 @@ class Game:
             self.capturar_tela()
 
     def alternar_tela_cheia(self):
+        """F11. Se o vídeo não aceitar a troca, o jogo segue no modo atual."""
+        try:
+            pygame.display.toggle_fullscreen()
+        except pygame.error:
+            modo = pygame.SCALED | (0 if self.tela_cheia else pygame.FULLSCREEN)
+            try:
+                self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), modo)
+            except pygame.error as erro:
+                print(f"[video] não foi possível alternar a tela cheia: {erro}")
+                return
         self.tela_cheia = not self.tela_cheia
-        modo = pygame.FULLSCREEN | pygame.SCALED if self.tela_cheia else 0
-        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), modo)
+        self.screen = pygame.display.get_surface()
 
     def capturar_tela(self):
         """Salva uma captura de tela em capturas/."""
-        pasta = os.path.join(BASE_DIR, "capturas")
+        pasta = os.path.join(SAVE_DIR, "capturas")
         os.makedirs(pasta, exist_ok=True)
         nome = datetime.datetime.now().strftime("captura_%Y%m%d_%H%M%S.png")
         pygame.image.save(self.screen, os.path.join(pasta, nome))
